@@ -65,8 +65,8 @@ exports[`ContentLoader snapshots renders correctly the basic version 1`] = `
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
@@ -119,8 +119,8 @@ exports[`ContentLoader snapshots renders correctly with beforeMask 1`] = `
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
@@ -167,8 +167,8 @@ exports[`ContentLoader snapshots renders correctly with beforeMask 2`] = `
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
@@ -257,8 +257,8 @@ exports[`ContentLoader snapshots renders correctly with viewBox defined 1`] = `
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
@@ -347,8 +347,8 @@ exports[`ContentLoader snapshots renders correctly with viewBox defined and size
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
@@ -437,8 +437,8 @@ exports[`ContentLoader snapshots renders correctly with viewBox empty 1`] = `
       collapsable={false}
       id="snapshots-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >

@@ -3,6 +3,7 @@ import Svg, { ClipPath, LinearGradient, Stop } from 'react-native-svg'
 import * as renderer from 'react-test-renderer'
 
 import ContentLoader, { Rect } from '..'
+import NativeSvg from '../Svg'
 
 interface IPredicateArgs {
   type: any
@@ -12,6 +13,33 @@ interface IPredicateArgs {
 jest.useFakeTimers()
 
 describe('Svg', () => {
+  it('uses numeric native interpolation while preserving the percentage sweep', () => {
+    const svg = new NativeSvg({ animate: false })
+    const interpolate = jest.spyOn(svg.animatedValue, 'interpolate')
+    svg.render()
+
+    expect(interpolate.mock.calls).toEqual([
+      [{ extrapolate: 'clamp', inputRange: [-1, 2], outputRange: [-1, 1] }],
+      [{ extrapolate: 'clamp', inputRange: [-1, 2], outputRange: [0, 2] }],
+    ])
+    const [x1, x2] = interpolate.mock.results.map(result => result.value)
+    for (const value of [x1, x2]) {
+      const config = value.__getNativeConfig()
+      expect(
+        config.outputRange.every(output => typeof output === 'number')
+      ).toBe(true)
+    }
+
+    for (const position of [-2, -1, 0, 0.5, 1, 2, 3]) {
+      svg.animatedValue.setValue(position)
+      const progress = Math.max(0, Math.min(1, (position + 1) / 3))
+      // A numeric coordinate of 1 equals 100% in objectBoundingBox units.
+      expect(x1.__getValue()).toBeCloseTo((-100 + 200 * progress) / 100)
+      expect(x2.__getValue()).toBeCloseTo((200 * progress) / 100)
+    }
+    interpolate.mockRestore()
+  })
+
   const wrapper = renderer.create(<ContentLoader animate={false} />).root
   const predicateRectClipPath = ({ type, props }: IPredicateArgs) =>
     type === 'Rect' && props.clipPath
