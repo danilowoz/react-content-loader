@@ -85,16 +85,18 @@ class NativeSvg extends Component<IContentLoaderProps> {
       ...props
     } = this.props
 
+    // Object-bounding-box fractions preserve the sweep without native
+    // string interpolation on the C++ Animated backend.
     const x1Animation = this.animatedValue.interpolate({
       extrapolate: 'clamp',
       inputRange: [-1, 2],
-      outputRange: ['-100%', '100%'],
+      outputRange: [-1, 1],
     })
 
     const x2Animation = this.animatedValue.interpolate({
       extrapolate: 'clamp',
       inputRange: [-1, 2],
-      outputRange: ['0%', '200%'],
+      outputRange: [0, 2],
     })
 
     const rtlStyle: object = rtl ? { transform: [{ rotateY: '180deg' }] } : {}

@@ -65,8 +65,8 @@ exports[`FacebookStyle renders correctly 1`] = `
       collapsable={false}
       id="FacebookStyle-diff"
       style={{}}
-      x1="-100%"
-      x2="0%"
+      x1={-1}
+      x2={0}
       y1={0}
       y2={0}
     >
