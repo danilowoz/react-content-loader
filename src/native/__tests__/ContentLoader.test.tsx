@@ -1,12 +1,49 @@
 import * as React from 'react'
+import { Animated } from 'react-native'
 import * as renderer from 'react-test-renderer'
 import * as ShallowRenderer from 'react-test-renderer/shallow'
 
 import ContentLoader, { Circle, Rect } from '../ContentLoader'
+import NativeSvg from '../Svg'
 
 jest.useFakeTimers()
 
 describe('ContentLoader', () => {
+  it('keeps animating after the Strict Mode mount lifecycle restarts', () => {
+    type Completion = NonNullable<
+      Parameters<Animated.CompositeAnimation['start']>[0]
+    >
+    const completions: Completion[] = []
+    const stop = jest.fn()
+    const timing = jest.spyOn(Animated, 'timing').mockImplementation(() => ({
+      start: complete => {
+        if (complete) completions.push(complete)
+      },
+      stop,
+      reset: jest.fn(),
+    }))
+
+    try {
+      const wrapper = renderer.create(<ContentLoader />)
+      const instance: NativeSvg = wrapper.root.findByType(NativeSvg).instance
+      renderer.act(() => {
+        instance.componentWillUnmount()
+        instance.componentDidMount()
+        completions[0]({ finished: false })
+        completions[1]({ finished: true })
+      })
+      expect(timing).toHaveBeenCalledTimes(3)
+      expect(stop).toHaveBeenCalledTimes(1)
+
+      renderer.act(() => wrapper.unmount())
+      completions[2]({ finished: false })
+      expect(timing).toHaveBeenCalledTimes(3)
+      expect(stop).toHaveBeenCalledTimes(2)
+    } finally {
+      timing.mockRestore()
+    }
+  })
+
   describe('when type is custom', () => {
     const customWrapper = renderer.create(
       <ContentLoader animate={false}>

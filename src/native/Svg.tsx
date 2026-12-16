@@ -35,7 +35,7 @@ class NativeSvg extends Component<IContentLoaderProps> {
 
   idGradient = `${this.fixedId}-animated-diff`
 
-  unmounted = false
+  animation?: Animated.CompositeAnimation
 
   setAnimation = () => {
     // props.speed is in seconds as it is compatible with web
@@ -43,13 +43,15 @@ class NativeSvg extends Component<IContentLoaderProps> {
     const durMs = this.props.speed * 1000
     const delay = durMs * this.props.interval
 
-    Animated.timing(this.animatedValue, {
+    const animation = Animated.timing(this.animatedValue, {
       toValue: 2,
       delay: delay,
       duration: durMs,
       useNativeDriver: true,
-    }).start(() => {
-      if (!this.unmounted && this.props.animate) {
+    })
+    this.animation = animation
+    animation.start(({ finished }) => {
+      if (finished && this.animation === animation && this.props.animate) {
         this.animatedValue.setValue(-1)
         this.setAnimation()
       }
@@ -69,7 +71,9 @@ class NativeSvg extends Component<IContentLoaderProps> {
   }
 
   componentWillUnmount() {
-    this.unmounted = true
+    const animation = this.animation
+    this.animation = undefined
+    animation?.stop()
   }
 
   render() {
